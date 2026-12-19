@@ -50,25 +50,19 @@ function spawnItem() {
 
     const freeCells = [];
 
-    // TU TRABAJO:
-
-    // 1. Recorrer todas las filas y columnas.
     for (let y = 0; y < GRID_SIZE; y++) {
         for (let x = 0; x < GRID_SIZE; x++) {
 
-            // 4. Seleccionar una posición aleatoria.
 
             let position = {
                 x: x,
                 y: y
             }
 
-            // 2. Comprobar si cada posición está ocupada
-            // por algún segmento de snake.
+           
             const occupied = snake.some(
                 (segment) => segment.x === position.x && segment.y === position.y
             )
-            // 3. Guardar las posiciones libres.
             if (!occupied) freeCells.push({ x, y })
         }
 
