@@ -37,7 +37,7 @@ function resetGame() {
     hasStarted = false;
     isGameOver = false;
     isVictory = false;
-    item = null
+    item = spawnItem()
     lastStepTime = 0;
     lastFrameTime = 0;
 
@@ -59,7 +59,7 @@ function spawnItem() {
                 y: y
             }
 
-           
+
             const occupied = snake.some(
                 (segment) => segment.x === position.x && segment.y === position.y
             )
@@ -68,7 +68,7 @@ function spawnItem() {
 
     }
     if (freeCells.length === 0) return null
-    let index =Math.floor(Math.random() * freeCells.length)
+    let index = Math.floor(Math.random() * freeCells.length)
     return freeCells[index]
 }
 
@@ -76,6 +76,84 @@ function step() { }
 
 function finishGame(mensaje) { }
 
-function draw() { }
+function drawGrid() {
+
+    // 1. Configurar color y grosor
+    ctx.strokeStyle = "rgba(12, 97, 216, 0.14)";
+    ctx.lineWidth = 1;
+
+
+    // 2. Dibujar líneas verticales
+
+    for (let i = 1; i < GRID_SIZE; i++) {
+
+        const pos = i * TILE_SIZE;
+
+        ctx.beginPath();
+
+        ctx.moveTo(pos, 0);
+        ctx.lineTo(pos, canvas.height);
+
+        ctx.stroke();
+
+    }
+
+
+    // 3. Dibujar líneas horizontales
+
+    for (let i = 1; i < GRID_SIZE; i++) {
+
+        const pos = i * TILE_SIZE;
+
+        ctx.beginPath();
+
+        ctx.moveTo(0, pos);
+        ctx.lineTo(canvas.width, pos);
+
+        ctx.stroke();
+
+    }
+
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    drawGrid()
+    if (item) {
+        ctx.fillStyle = "#f43f5e"
+
+        ctx.fillRect(
+            item.x * TILE_SIZE + 4,
+            item.y * TILE_SIZE + 4,
+            TILE_SIZE - 8,
+            TILE_SIZE - 8
+        )
+    }
+
+    snake.forEach((seg, index) => {
+        ctx.fillStyle = index === 0 ? "#34d399" : "#10b981";
+        ctx.fillRect(
+            seg.x * TILE_SIZE + 2,
+            seg.y * TILE_SIZE + 2,
+            TILE_SIZE - 4,
+            TILE_SIZE - 4
+        )
+
+        if (isGameOver) {
+            ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = isVictory ? "#fbbf24" : "#f87171";
+            ctx.font = "bold 28px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(
+                isVictory ? "¡VICTORIA!" : "GAME OVER",
+                canvas.width / 2,
+                canvas.height / 2
+            );
+        }
+    });
+}
+
 
 function loop(timeS) { }
