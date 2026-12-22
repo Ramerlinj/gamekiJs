@@ -1,6 +1,6 @@
 const GRID_SIZE = 16
 const TILE_SIZE = 30
-const STEP_MS = 140;
+let STEP_MS = 140;
 
 const canvas = document.getElementById("board");
 const ctx = canvas.getContext("2d");
@@ -87,19 +87,23 @@ function step() {
         head.y >= GRID_SIZE
     ) {
         finishGame("HAs chocado con la pared")
+        STEP_MS = 140
         return
     }
     else if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
         finishGame("Te has chocado contigo mismo, cuidado!")
+        STEP_MS = 140
         return
     }
 
     snake.unshift(head)
-
+    
     if (item && head.x === item.x && head.y === item.y) {
+        STEP_MS -= 500
         score++;
         scoreEl.textContent = score;
         item = spawnItem();
+        
         if (!item) {
             isVictory = true
             finishGame("Has ganado! Has llenado toda la pantalla, Felicidades!!!")
