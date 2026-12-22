@@ -46,6 +46,8 @@ function resetGame() {
     statusEl.textContent = "Presiona una flecha o W-A-S-D para iniciar";
 }
 
+
+
 function spawnItem() {
 
     const freeCells = [];
@@ -72,7 +74,9 @@ function spawnItem() {
     return freeCells[index]
 }
 
-function step() { }
+function step() { 
+    
+}
 
 function finishGame(mensaje) { }
 
@@ -138,22 +142,73 @@ function draw() {
             TILE_SIZE - 4,
             TILE_SIZE - 4
         )
-
-        if (isGameOver) {
-            ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = isVictory ? "#fbbf24" : "#f87171";
-            ctx.font = "bold 28px system-ui, sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText(
-                isVictory ? "¡VICTORIA!" : "GAME OVER",
-                canvas.width / 2,
-                canvas.height / 2
-            );
-        }
     });
+
+    if (isGameOver) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = isVictory ? "#fbbf24" : "#f87171";
+        ctx.font = "bold 28px system-ui, sans-serif";
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "center";
+        ctx.fillText(
+            isVictory ? "¡VICTORIA!" : "GAME OVER",
+            canvas.width / 2,
+            canvas.height / 2
+        );
+    }
 }
 
+function loop(timeS) {
+    if (lastFrameTime == 0) {
+        delta = timeS - lastFrameTime
+    }
 
-function loop(timeS) { }
+    if (hasStarted && !isGameOver) {
+        step();
+        lastStepTime = timeS
+    }
+    else {
+        lastStepTime = timeS
+    }
+
+    draw();
+    lastFrameTime = timeS
+    requestAnimationFrame(loop);
+}
+
+resetGame();
+
+restartBtn.addEventListener("click", () => {
+    resetGame();
+})
+
+
+window.addEventListener("keydown", (event) => {
+    event.key = event.key.toLocaleLowerCase()
+    event.preventDefault();
+    if (!hasStarted) {
+        hasStarted = true;
+        statusEl.textContent = "¡A jugar!"
+    }
+        cand.x  === - direction.x && cand.y === -direction.y
+
+        if (event.key === "arrowup" || event.key === "w" ) {
+            nextDirection = { x: 0, y: -1 }
+        }
+        else if (event.key === "arrowdown" || event.key === "s") {
+            nextDirection = { x: 0, y: 1 }
+        }
+        else if (event.key === "arrowleft" || event.key === "a") {
+            nextDirection = { x: -1, y: 0 }
+
+        }
+        else if (event.key === "arrowright" || event.key === "d") {
+            nextDirection = { x: 1, y: 0 }
+
+        }
+        else {
+            nextDirection = direction
+        }
+})
