@@ -75,19 +75,52 @@ function spawnItem() {
 }
 
 function step() { 
+    direction = nextDirection;
+    const head = {
+        x: snake[0].x + direction.x,
+        y: snake[0].y + direction.y
+    }
+
+    if (head.x <0 ||
+        head.x >= GRID_SIZE ||
+        head.y < 0 ||
+        head.y >= GRID_SIZE
+    ){
+        finishGame("HAs chocado con la pared")
+        return
+    }
+    else if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+        finishGame("Te has chocado contigo mismo, cuidado!")
+        return
+    }
+
+    snake.unshift(head)
     
+    if (item && head.x === item.x && head.y === item.y) {
+        score++;
+        scoreEl.textContent = score;
+        item = spawnItem();
+        if (!item) {
+            isVictory = true
+            finishGame("Has ganado! Has llenado toda la pantalla, Felicidades!!!")
+            return
+        }
+        else{
+            snake.pop()
+        }
+    }
 }
 
-function finishGame(mensaje) { }
+function finishGame(mensaje) { 
+    isGameOver = true;
+    statusEl.textContent = mensaje
+
+}
 
 function drawGrid() {
 
-    // 1. Configurar color y grosor
     ctx.strokeStyle = "rgba(12, 97, 216, 0.14)";
     ctx.lineWidth = 1;
-
-
-    // 2. Dibujar líneas verticales
 
     for (let i = 1; i < GRID_SIZE; i++) {
 
@@ -102,8 +135,6 @@ function drawGrid() {
 
     }
 
-
-    // 3. Dibujar líneas horizontales
 
     for (let i = 1; i < GRID_SIZE; i++) {
 
@@ -162,8 +193,9 @@ function draw() {
 
 function loop(timeS) {
     if (lastFrameTime == 0) {
-        delta = timeS - lastFrameTime
+        lastFrameTime = timeS
     }
+    const delta = timeS - lastFrameTime
 
     if (hasStarted && !isGameOver) {
         step();
