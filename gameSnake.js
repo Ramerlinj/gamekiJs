@@ -196,6 +196,7 @@ function loop(timeS) {
         lastFrameTime = timeS
     }
     const delta = timeS - lastFrameTime
+    requestAnimationFrame(loop);
 
     if (hasStarted && !isGameOver) {
         elapsedSeconds += delta / 1000;
