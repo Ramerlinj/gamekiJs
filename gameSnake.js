@@ -74,18 +74,18 @@ function spawnItem() {
     return freeCells[index]
 }
 
-function step() { 
+function step() {
     direction = nextDirection;
     const head = {
         x: snake[0].x + direction.x,
         y: snake[0].y + direction.y
     }
 
-    if (head.x <0 ||
+    if (head.x < 0 ||
         head.x >= GRID_SIZE ||
         head.y < 0 ||
         head.y >= GRID_SIZE
-    ){
+    ) {
         finishGame("HAs chocado con la pared")
         return
     }
@@ -95,7 +95,7 @@ function step() {
     }
 
     snake.unshift(head)
-    
+
     if (item && head.x === item.x && head.y === item.y) {
         score++;
         scoreEl.textContent = score;
@@ -105,13 +105,13 @@ function step() {
             finishGame("Has ganado! Has llenado toda la pantalla, Felicidades!!!")
             return
         }
-        else{
-            snake.pop()
-        }
+    }
+    else {
+        snake.pop()
     }
 }
 
-function finishGame(mensaje) { 
+function finishGame(mensaje) {
     isGameOver = true;
     statusEl.textContent = mensaje
 
@@ -200,12 +200,12 @@ function loop(timeS) {
     if (hasStarted && !isGameOver) {
         elapsedSeconds += delta / 1000;
         timerEl.textContent = elapsedSeconds.toFixed(1) + "s"
-        
-        if(timeS - lastStepTime >= STEP_MS) {
+
+        if (timeS - lastStepTime >= STEP_MS) {
             step();
             lastStepTime = timeS
         }
-        } else {
+    } else {
         lastStepTime = timeS
     }
 
@@ -221,31 +221,43 @@ restartBtn.addEventListener("click", () => {
 
 
 window.addEventListener("keydown", (event) => {
-    event.key = event.key.toLocaleLowerCase()
-    event.preventDefault();
+    const key = event.key.toLocaleLowerCase()
+
+    const cand = { x: nextDirection.x, y: nextDirection.y }
+    if (cand.x === - direction.x && cand.y === -direction.y || isGameOver) {
+        return
+    }
+
+
+
     if (!hasStarted) {
         hasStarted = true;
         statusEl.textContent = "¡A jugar!"
     }
-        cand.x  === - direction.x && cand.y === -direction.y
 
-        if (event.key === "arrowup" || event.key === "w" ) {
-            nextDirection = { x: 0, y: -1 }
-        }
-        else if (event.key === "arrowdown" || event.key === "s") {
-            nextDirection = { x: 0, y: 1 }
-        }
-        else if (event.key === "arrowleft" || event.key === "a") {
-            nextDirection = { x: -1, y: 0 }
+    if (key === "arrowup" || key === "w") {
+        nextDirection = { x: 0, y: -1 }
+        event.preventDefault();
 
-        }
-        else if (event.key === "arrowright" || event.key === "d") {
-            nextDirection = { x: 1, y: 0 }
+    }
+    else if (key === "arrowdown" || key === "s") {
+        nextDirection = { x: 0, y: 1 }
+        event.preventDefault();
 
-        }
-        else {
-            nextDirection = direction
-        }
+    }
+    else if (key === "arrowleft" || key === "a") {
+        nextDirection = { x: -1, y: 0 }
+        event.preventDefault();
+
+    }
+    else if (key === "arrowright" || key === "d") {
+        nextDirection = { x: 1, y: 0 }
+        event.preventDefault();
+
+    }
+    else {
+        return
+    }
 })
 
 resetGame();
