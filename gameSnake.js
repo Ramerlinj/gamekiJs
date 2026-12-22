@@ -223,42 +223,37 @@ restartBtn.addEventListener("click", () => {
 
 window.addEventListener("keydown", (event) => {
     const key = event.key.toLocaleLowerCase()
+    let cand = null
 
-    const cand = { x: nextDirection.x, y: nextDirection.y }
-    if (cand.x === - direction.x && cand.y === -direction.y || isGameOver) {
-        return
+    if (key === "arrowup" || key === "w") {
+        cand ={ x: 0, y: -1 }
+
+    }
+    else if (key === "arrowdown" || key === "s") {
+        cand = { x: 0, y: 1 }
+
+    }
+    else if (key === "arrowleft" || key === "a") {
+        cand = { x: -1, y: 0 }
+
+    }
+    else if (key === "arrowright" || key === "d") {
+        cand = { x: 1, y: 0 }
+
     }
 
-
+    if (!cand) return
+    if (key.startsWith("arrow")) event.preventDefault();
+    if (isGameOver) return
+    if (cand.x === -direction.x && cand.y === -direction.y) return
+    
+    nextDirection = cand
 
     if (!hasStarted) {
         hasStarted = true;
         statusEl.textContent = "¡A jugar!"
     }
 
-    if (key === "arrowup" || key === "w") {
-        nextDirection = { x: 0, y: -1 }
-        event.preventDefault();
-
-    }
-    else if (key === "arrowdown" || key === "s") {
-        nextDirection = { x: 0, y: 1 }
-        event.preventDefault();
-
-    }
-    else if (key === "arrowleft" || key === "a") {
-        nextDirection = { x: -1, y: 0 }
-        event.preventDefault();
-
-    }
-    else if (key === "arrowright" || key === "d") {
-        nextDirection = { x: 1, y: 0 }
-        event.preventDefault();
-
-    }
-    else {
-        return
-    }
 })
 
 resetGame();
