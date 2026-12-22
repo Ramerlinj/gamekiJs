@@ -198,19 +198,22 @@ function loop(timeS) {
     const delta = timeS - lastFrameTime
 
     if (hasStarted && !isGameOver) {
-        step();
-        lastStepTime = timeS
-    }
-    else {
+        elapsedSeconds += delta / 1000;
+        timerEl.textContent = elapsedSeconds.toFixed(1) + "s"
+        
+        if(timeS - lastStepTime >= STEP_MS) {
+            step();
+            lastStepTime = timeS
+        }
+        } else {
         lastStepTime = timeS
     }
 
     draw();
     lastFrameTime = timeS
-    requestAnimationFrame(loop);
 }
 
-resetGame();
+
 
 restartBtn.addEventListener("click", () => {
     resetGame();
@@ -244,3 +247,6 @@ window.addEventListener("keydown", (event) => {
             nextDirection = direction
         }
 })
+
+resetGame();
+requestAnimationFrame(loop);
