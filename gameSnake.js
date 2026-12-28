@@ -21,6 +21,7 @@ let isGameOver;
 let isVictory;
 let lastStepTime;
 let lastFrameTime;
+let isPaused;
 
 function resetGame() {
     snake = [
@@ -34,12 +35,14 @@ function resetGame() {
     direction = { x: 1, y: 0 };
     nextDirection = { x: 1, y: 0 };
 
-    hasStarted = false;
-    isGameOver = false;
-    isVictory = false;
+    hasStarted = false
+    isGameOver = false
+    isVictory = false
     item = spawnItem()
     lastStepTime = 0;
     lastFrameTime = 0;
+    isPaused = false
+    STEP_MS = 140;
 
     scoreEl.textContent = "0";
     timerEl.textContent = "0.0s";
@@ -87,19 +90,19 @@ function step() {
         head.y >= GRID_SIZE
     ) {
         finishGame("HAs chocado con la pared")
-        STEP_MS = 140
+        
         return
     }
     else if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
         finishGame("Te has chocado contigo mismo, cuidado!")
-        STEP_MS = 140
+        
         return
     }
 
     snake.unshift(head)
     
     if (item && head.x === item.x && head.y === item.y) {
-        STEP_MS -= 500
+        STEP_MS = Math.max(40,STEP_MS -3)
         score++;
         scoreEl.textContent = score;
         item = spawnItem();
@@ -193,6 +196,21 @@ function draw() {
             canvas.height / 2
         );
     }
+
+    if (isPaused) {
+        ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle =  "#fbbf24"
+        ctx.font = "bold 28px system-ui, sans-serif"
+        ctx.textBaseline = "middle"
+        ctx.textAlign = "center"
+        ctx.fillText(
+            isPaused ? "PAUSA" : "¡VICTORIA!",
+            canvas.width / 2,
+            canvas.height / 2
+        );
+    }
 }
 
 function loop(timeS) {
@@ -202,7 +220,7 @@ function loop(timeS) {
     const delta = timeS - lastFrameTime
     requestAnimationFrame(loop);
 
-    if (hasStarted && !isGameOver) {
+    if (hasStarted && !isGameOver && !isPaused) {
         elapsedSeconds += delta / 1000;
         timerEl.textContent = elapsedSeconds.toFixed(1) + "s"
 
@@ -216,6 +234,12 @@ function loop(timeS) {
 
     draw();
     lastFrameTime = timeS
+}
+
+function toglePaused() {
+    if (!hasStarted || isGameOver) return
+    isPaused = !isPaused;
+    StatusEl.textContent = isPaused ? "Juego en pausa" : "A jugar Yaa!"
 }
 
 
@@ -245,6 +269,14 @@ window.addEventListener("keydown", (event) => {
         cand = { x: 1, y: 0 }
 
     }
+    else if (key === "p" || key === " ") {
+       event.preventDefault();  
+       toglePaused()
+       return
+    }
+
+    if (key.startsWith("arrow")) event.preventDefault();
+    if (isGameOver || isPaused) return 
 
     if (!cand) return
     if (key.startsWith("arrow")) event.preventDefault();
