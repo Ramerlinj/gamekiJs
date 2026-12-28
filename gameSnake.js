@@ -183,34 +183,28 @@ function draw() {
     });
 
     if (isGameOver) {
-        ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = isVictory ? "#fbbf24" : "#f87171";
-        ctx.font = "bold 28px system-ui, sans-serif";
-        ctx.textBaseline = "middle";
-        ctx.textAlign = "center";
-        ctx.fillText(
-            isVictory ? "¡VICTORIA!" : "GAME OVER",
-            canvas.width / 2,
-            canvas.height / 2
-        );
+        DrawOverlay("#ef4444","Juego terminado")
     }
 
     if (isPaused) {
-        ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        DrawOverlay("#facc15","Juego en pausa")
+    }
+}
 
-        ctx.fillStyle =  "#fbbf24"
+function DrawOverlay(color,text){
+    ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle =  color
         ctx.font = "bold 28px system-ui, sans-serif"
         ctx.textBaseline = "middle"
         ctx.textAlign = "center"
         ctx.fillText(
-            isPaused ? "PAUSA" : "¡VICTORIA!",
+            text,
             canvas.width / 2,
             canvas.height / 2
         );
-    }
+
 }
 
 function loop(timeS) {
